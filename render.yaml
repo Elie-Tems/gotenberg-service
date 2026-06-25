@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: gotenberg-converter
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: GOTENBERG_API_TIMEOUT
+        value: 120s
+      - key: GOTENBERG_LOG_LEVEL
+        value: info
+    healthCheckPath: /health
